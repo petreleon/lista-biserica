@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Invitații - acces restricționat
+    // Doar utilizatorii autentificați pot citi propria invitație
+    // Scrierea se face doar prin Firebase Admin SDK (server-side)
+    match /invitations/{email} {
+      allow read: if request.auth != null && request.auth.token.email == email;
+      allow write: if false; // Doar Admin SDK poate scrie
+    }
+
+    // Zone - acces doar utilizatori autentificați
+    match /zones/{zoneId} {
+      allow read, write: if request.auth != null;
+      allow delete: if false;
+    }
+
+    // Familii - acces doar utilizatori autentificați
+    match /families/{familyId} {
+      allow read, write: if request.auth != null;
+      allow delete: if false;
+    }
+
+    // FamilyMembers - acces doar utilizatori autentificați
+    match /familyMembers/{memberId} {
+      allow read, write: if request.auth != null;
+      allow delete: if false;
+    }
+
+    // Default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
