@@ -39,3 +39,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude code
+.claude/
+
+# swc cache
+.swc/
+
+# ide
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# windows
+Thumbs.db
+
+# firebase
+.firebase/
